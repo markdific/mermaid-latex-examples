@@ -1,0 +1,15 @@
+flowchart LR
+    subgraph Author[Author]
+        A[Draft article] --> B[Check examples and sources]
+        C[Revise draft]
+    end
+    subgraph Reviewer[Reviewer]
+        D[Review content] --> E{Ready?}
+    end
+    subgraph Publisher[Publisher]
+        F[Publish] --> G[Check live page]
+    end
+    B --> D
+    E -->|No| C
+    C --> D
+    E -->|Yes| F

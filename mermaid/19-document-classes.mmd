@@ -1,0 +1,15 @@
+classDiagram
+    class Document {
+        +String title
+        +String source
+        +save()
+    }
+    class Exporter {
+        <<interface>>
+        +export(Document)
+    }
+    class PdfExporter
+    class HtmlExporter
+    Exporter <|.. PdfExporter
+    Exporter <|.. HtmlExporter
+    Exporter ..> Document : reads

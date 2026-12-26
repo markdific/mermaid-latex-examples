@@ -1,0 +1,8 @@
+flowchart LR
+    U[User browser] --> W[Web interface]
+    W --> A[API service]
+    A --> D[(Database)]
+    A --> Q[Job queue]
+    Q --> J[Background worker]
+    J --> D
+    J --> E[Email provider]

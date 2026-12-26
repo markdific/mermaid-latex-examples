@@ -1,0 +1,13 @@
+classDiagram
+    class NotificationService {
+        +sendMessage()
+    }
+    class Channel {
+        <<interface>>
+        +deliver()
+    }
+    class EmailChannel
+    class SmsChannel
+    Channel <|.. EmailChannel
+    Channel <|.. SmsChannel
+    NotificationService --> Channel : uses

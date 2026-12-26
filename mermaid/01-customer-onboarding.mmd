@@ -1,0 +1,7 @@
+flowchart LR
+    A[Create account] --> B[Verify email]
+    B --> C[Create first project]
+    C --> D{Setup complete?}
+    D -->|Yes| E[Start using product]
+    D -->|No| F[Contact support]
+    F --> C

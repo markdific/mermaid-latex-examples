@@ -1,0 +1,13 @@
+sequenceDiagram
+    actor Customer
+    participant Support
+    participant Engineering
+    Customer->>Support: Report problem
+    Support->>Support: Check steps and impact
+    alt Known solution
+        Support-->>Customer: Explain workaround
+    else Needs investigation
+        Support->>Engineering: Send reproducible report
+        Engineering-->>Support: Owner and next step
+        Support-->>Customer: Share update
+    end

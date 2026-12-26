@@ -1,0 +1,11 @@
+flowchart TD
+    A[New bug report] --> B{Reproducible?}
+    B -->|No| C[Request environment and steps]
+    B -->|Yes| D{Data loss or outage?}
+    D -->|Yes| E[Escalate to incident owner]
+    D -->|No| F{Blocks key workflow?}
+    F -->|Yes| G[Prioritize fix]
+    F -->|No| H[Add to planned backlog]
+    E --> I[Record owner and next update]
+    G --> I
+    H --> I
