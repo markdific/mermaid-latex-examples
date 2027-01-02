@@ -1,8 +1,11 @@
 # Mermaid and LaTeX examples
 
-30 Mermaid diagrams and a set of LaTeX equations to copy into Markdown files. GitHub draws both, so you can preview them here.
+Mermaid diagrams and LaTeX equations to copy into Markdown files. GitHub draws both, so you can preview them here.
 
 - [Mermaid examples in one page](mermaid-examples.md)
+- [12 flowchart examples](mermaid-flowchart-examples.md)
+- [10 pie chart examples](mermaid-pie-chart-examples.md)
+- [15 timeline examples](mermaid-timeline-examples.md)
 - [LaTeX math examples](latex-examples.md)
 
 ## Mermaid diagrams
@@ -70,6 +73,7 @@ You can copy, change and reuse the examples, including for commercial work, with
 
 - [Mermaid diagrams in Markdown](https://markdific.com/docs/markdown/mermaid-diagrams/)
 - [LaTeX math in Markdown](https://markdific.com/docs/markdown/latex-math/)
+- [Flowchart](https://markdific.com/guides/mermaid-flowchart-examples/), [pie chart](https://markdific.com/guides/mermaid-pie-chart-examples/) and [timeline](https://markdific.com/guides/mermaid-timeline-examples/) guides
 - [30 Mermaid diagram examples with previews](https://markdific.com/guides/mermaid-diagram-examples/)
 
 Maintained by [Markdific](https://markdific.com/), a Markdown viewer and editor for Mac, Windows and Linux that draws Mermaid diagrams and LaTeX math.

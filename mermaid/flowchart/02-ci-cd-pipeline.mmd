@@ -1,0 +1,14 @@
+flowchart TD
+    push([Push to main]) --> build
+    subgraph CI [Continuous integration]
+        build[Install and build] --> lint[Lint] --> test[Unit tests]
+    end
+    test ==> stage
+    subgraph CD [Continuous delivery]
+        stage[Deploy to staging] --> smoke{Smoke tests pass?}
+        smoke -->|Yes| approve[/Manual approval/]
+        approve --> prod[Deploy to production]
+    end
+    smoke -->|No| fail[Notify team and stop]
+    prod --> done([Release tagged])
+    style fail fill:#ffebee,stroke:#c62828

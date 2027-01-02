@@ -1,0 +1,14 @@
+flowchart TD
+    subgraph Sources
+        direction LR
+        app[(App database)] ~~~ crm[(CRM)] ~~~ csv@{ shape: docs, label: "CSV exports" }
+    end
+    Sources --> extract
+    subgraph Pipeline [Nightly pipeline]
+        extract[Extract] --> clean[Clean and deduplicate] --> transform[Join and aggregate]
+        transform --> qc{Row counts OK?}
+    end
+    qc -->|Yes| wh[(Data warehouse)]
+    qc -->|No| alert[Alert data team]
+    wh --> dash[Dashboards]
+    wh --> ml[Forecast model]

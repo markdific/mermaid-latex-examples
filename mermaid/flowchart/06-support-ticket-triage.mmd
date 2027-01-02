@@ -1,0 +1,16 @@
+flowchart TD
+    T[New ticket] --> K{Service down for many users?}
+    K -->|Yes| P1[Priority 1: page on-call engineer]
+    K -->|No| B{Billing or account question?}
+    B -->|Yes| BIL[Route to billing team]
+    B -->|No| BUG{Bug with steps to reproduce?}
+    BUG -->|Yes| ENG[Priority 2: create engineering issue]
+    BUG -->|No| HOW{Answered in the help center?}
+    HOW -->|Yes| KB[Reply with help article and close]
+    HOW -->|No| L1[Priority 3: first-line support]
+    class P1 p1
+    class ENG p2
+    class L1,BIL,KB p3
+    classDef p1 fill:#ffcdd2,stroke:#b71c1c,stroke-width:2px
+    classDef p2 fill:#ffe0b2,stroke:#e65100
+    classDef p3 fill:#e3f2fd,stroke:#1565c0

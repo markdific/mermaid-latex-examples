@@ -1,0 +1,12 @@
+flowchart TD
+    main1[(main)] --> branch[Create feature branch]
+    branch --> commit[Commit changes]
+    commit --> push[Push and open pull request]
+    push --> ci{CI checks pass?}
+    ci -->|No| fix[Fix and push again] --> ci
+    ci -->|Yes| review{Approved in review?}
+    review -->|Changes requested| commit
+    review -->|Approved| merge[Squash and merge]
+    merge --> main2[(main)]
+    main2 --> del[Delete the branch]
+    main2 -.->|on tag| release([Release build])

@@ -1,0 +1,14 @@
+gantt
+    title Website redesign project
+    dateFormat YYYY-MM-DD
+    axisFormat %d %b
+    section Plan
+        Stakeholder interviews :done, interviews, 2027-01-04, 5d
+        Requirements sign-off  :milestone, signoff, after interviews, 0d
+    section Design
+        Wireframes             :active, wires, after signoff, 10d
+        Visual design          :visual, after wires, 10d
+    section Build
+        Page templates         :build, after visual, 15d
+        Content migration      :content, after wires, 20d
+        Go live                :crit, milestone, after build, 0d

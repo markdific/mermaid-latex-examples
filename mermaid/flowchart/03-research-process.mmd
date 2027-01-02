@@ -1,0 +1,15 @@
+flowchart TD
+    Q[Define the research question] --> L[Literature review]
+    L --> H[Form a hypothesis]
+    H --> M[Choose methods and sample]
+    M --> E{Ethics approval needed?}
+    E -->|Yes| EA[Submit to ethics board] --> C
+    E -->|No| C[Collect data]
+    C --> A[Analyse data]
+    A --> S{Results support the hypothesis?}
+    S -->|Yes| W[Write up findings]
+    S -->|No| R[Revise the hypothesis]
+    R -.-> H
+    W --> P[Peer review]
+    P -->|Revisions requested| W
+    P -->|Accepted| PUB([Publish])

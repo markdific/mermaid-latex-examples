@@ -1,0 +1,17 @@
+flowchart TD
+    subgraph Q1 [Q1: Discovery]
+        direction LR
+        a1[User interviews] --> a2[Problem statement]
+    end
+    subgraph Q2 [Q2: Build]
+        direction LR
+        b1[Prototype] --> b2[Beta with 20 customers]
+    end
+    subgraph Q3 [Q3: Launch]
+        direction LR
+        c1[Pricing and docs] --> c2[Public launch]
+    end
+    Q1 ==> m1{{Milestone: scope signed off}} ==> Q2
+    Q2 ==> m2{{Milestone: beta review}} ==> Q3
+    classDef milestone fill:#fff3e0,stroke:#ef6c00
+    class m1,m2 milestone

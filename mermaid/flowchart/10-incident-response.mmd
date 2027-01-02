@@ -1,0 +1,17 @@
+flowchart TD
+    detect([Alert fires or user report]) --> ack[On-call engineer acknowledges]
+    ack --> sev{Severity?}
+    sev -->|SEV1: outage| war[Open incident channel and call]:::sev1
+    sev -->|SEV2: degraded| inv[Investigate in team channel]:::sev2
+    sev -->|SEV3: minor| ticket[Create ticket for next workday]:::sev3
+    war --> status[Post status page update]
+    war --> mitigate[Mitigate: roll back or fail over]
+    inv --> mitigate
+    mitigate --> verify{Service healthy?}
+    verify -->|No| mitigate
+    verify -->|Yes| resolve[Resolve the incident]
+    resolve --> pm[Write blameless postmortem]
+    pm --> actions[Track follow-up actions]
+    classDef sev1 fill:#ffcdd2,stroke:#b71c1c,stroke-width:2px
+    classDef sev2 fill:#ffe0b2,stroke:#e65100
+    classDef sev3 fill:#fff9c4,stroke:#f9a825

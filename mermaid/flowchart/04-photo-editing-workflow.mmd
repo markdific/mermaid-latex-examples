@@ -1,0 +1,11 @@
+flowchart TD
+    import@{ shape: docs, label: "Import RAW files" } --> cull@{ shape: diam, label: "Keep?" }
+    cull -->|No| reject@{ shape: stadium, label: "Move to rejects" }
+    cull -->|Yes| basic[Basic edits: exposure, white balance, crop]
+    basic --> retouch[Retouch and remove spots]
+    retouch --> grade[Colour grade]
+    grade --> check@{ shape: diam, label: "Client happy?" }
+    check -->|Changes| retouch
+    check -->|Yes| export@{ shape: lean-r, label: "Export JPEG and TIFF" }
+    export --> archive@{ shape: cyl, label: "Archive originals" }
+    export --> deliver@{ shape: doc, label: "Deliver gallery" }

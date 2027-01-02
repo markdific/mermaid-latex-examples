@@ -1,0 +1,13 @@
+flowchart TD
+    start((Start)) --> form[User fills in sign-up form]
+    form --> valid{Email and password valid?}
+    valid -->|No| err[Show field errors] --> form
+    valid -->|Yes| exists{Email already registered?}
+    exists -->|Yes| login[Offer to sign in or reset password]
+    exists -->|No| create[Create account]
+    create --> mail[Send verification email]
+    mail --> verified{Link clicked within 24 hours?}
+    verified -->|Yes| active[Account active]
+    verified -->|No| resend[Offer to resend the email] -.-> mail
+    active --> welcome[Show welcome screen]
+    welcome --> stop(((End)))

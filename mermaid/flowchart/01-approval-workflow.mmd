@@ -1,0 +1,17 @@
+flowchart TD
+    A([Employee submits expense claim]) --> B[Team lead reviews]
+    B --> C{Approved by lead?}
+    C -->|No| R[Claim rejected]
+    C -->|Yes| D{Amount over $500?}
+    D -->|No| P[Finance pays the claim]
+    D -->|Yes| E[Finance manager reviews]
+    E --> F{Approved by finance?}
+    F -->|Yes| P
+    F -->|No| R
+    R --> N[Employee notified with the reason]
+    P --> Z([Done])
+    N --> Z
+    classDef yes fill:#e8f5e9,stroke:#2e7d32
+    classDef no fill:#ffebee,stroke:#c62828
+    class P yes
+    class R no

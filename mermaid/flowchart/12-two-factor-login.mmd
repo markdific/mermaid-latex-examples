@@ -1,0 +1,12 @@
+flowchart TD
+    A[Enter email and password] --> B{Credentials correct?}
+    B -->|No| C[Add 1 to failed attempts]
+    C --> D{5 failed attempts?}
+    D -->|No| A
+    D -->|Yes| E[Lock account for 15 minutes]
+    B -->|Yes| F{Two-factor enabled?}
+    F -->|No| OK([Signed in])
+    F -->|Yes| G[/Enter 6-digit code/]
+    G --> H{Code valid?}
+    H -->|Yes| OK
+    H -->|No| I[Show error] --> G

@@ -1,0 +1,12 @@
+flowchart TD
+    Q{What do you want to show?} -->|Steps and choices| F[Flowchart]
+    Q -->|Messages between systems| S[Sequence diagram]
+    Q -->|Parts of a whole| P[Pie chart]
+    Q -->|Events in time order| TQ{Exact dates and durations?}
+    TQ -->|Yes| G[Gantt chart]
+    TQ -->|No| T[Timeline]
+    click F "https://mermaid.js.org/syntax/flowchart.html" "Flowchart syntax" _blank
+    click S "https://mermaid.js.org/syntax/sequenceDiagram.html" "Sequence diagram syntax" _blank
+    click P "https://markdific.com/guides/mermaid-pie-chart-examples/" "Pie chart examples" _blank
+    click G "https://mermaid.js.org/syntax/gantt.html" "Gantt syntax" _blank
+    click T "https://markdific.com/guides/mermaid-timeline-examples/" "Timeline examples" _blank
